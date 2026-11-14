@@ -2,6 +2,34 @@
 
 **Jev-powered crypto trading signal system.** Uses TypeSafe AI's System One model for calibrated, typed decisions at $0.00006 per call.
 
+
+## 🧠 Decision Engine Workflow
+
+```mermaid
+flowchart TD
+    subgraph SignalSources ["Multi-Agent Signal Inputs"]
+        Sentiment["News & Social Sentiment (Jev-News)"]
+        Whale["Whale Classifier (Jev-Whale)"]
+        Liquidation["Liquidation Heatmap (Jev-Liquidation)"]
+        Token["On-Chain Token Scanner (Jev-Token)"]
+    end
+
+    SignalSources --> Consensus["Multi-Signal Fusion Consensus
+(Weighted Probability Matrix)"]
+    
+    subgraph DecisionMatrix ["Trade Decision Matrix"]
+        Filter["Strict R:R Gate (Min 2:1)"]
+        Sizing["Position Sizing & Optimal Leverage"]
+        Levels["Precise Entry, SL, & 3-Tier TP Targets"]
+    end
+
+    Consensus --> DecisionMatrix
+    DecisionMatrix --> Dispatcher["Execution Dispatcher
+(Jev-Trade-Gate -> Exchange Bots)"]
+```
+
+---
+
 ## What It Does
 
 1. **Scans** live crypto market data (CoinGecko, free)
